@@ -1,0 +1,17 @@
+name: Publish Guiced Website Backend snapshot
+
+on:
+  push:
+    branches: [main, master]
+
+permissions:
+  contents: write
+  packages: write
+
+jobs:
+  publish:
+    uses: GuicedEE/Workflows/.github/workflows/bom.yml@master
+    with:
+      name: Guiced Website Backend
+      snapshotOnly: true
+    secrets: inherit
