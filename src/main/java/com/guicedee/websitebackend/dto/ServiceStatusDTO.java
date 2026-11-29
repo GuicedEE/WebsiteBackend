@@ -21,4 +21,3 @@ public class ServiceStatusDTO {
     private List<String> aliases;
     private List<HealthDetailDTO> healthDetails;
 }
-

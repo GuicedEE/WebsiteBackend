@@ -10,9 +10,16 @@ import java.util.List;
 
 /** Application classes and annotated packages for closed-world SPI discovery. */
 public final class WebsiteBackendDiscovery implements IGuiceDiscovery<WebsiteBackendDiscovery> {
-    @Override public Collection<Class<?>> classes() {
-        return List.of(Boot.class, BackendLivenessCheck.class, ServiceRegistryReadinessCheck.class,
-                ServiceRegistryPackageClass.class, AuthPackageClass.class,
-                InternalResource.class, ServicesResource.class, StatusResource.class);
+    @Override
+    public Collection<Class<?>> classes() {
+        return List.of(
+                Boot.class,
+                BackendLivenessCheck.class,
+                ServiceRegistryReadinessCheck.class,
+                ServiceRegistryPackageClass.class,
+                AuthPackageClass.class,
+                InternalResource.class,
+                ServicesResource.class,
+                StatusResource.class);
     }
 }

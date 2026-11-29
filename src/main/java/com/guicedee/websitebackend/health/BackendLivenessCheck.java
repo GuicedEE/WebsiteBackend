@@ -18,4 +18,3 @@ public class BackendLivenessCheck implements HealthCheck {
                 .build();
     }
 }
-

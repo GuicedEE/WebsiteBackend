@@ -58,7 +58,9 @@ public class StatusResource {
                     case UP -> up++;
                     case DEGRADED -> degraded++;
                     case DOWN -> down++;
-                    default -> { /* UNKNOWN */ }
+                    default -> {
+                        /* UNKNOWN */
+                    }
                 }
             }
 
@@ -75,4 +77,3 @@ public class StatusResource {
         });
     }
 }
-

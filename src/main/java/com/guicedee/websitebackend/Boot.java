@@ -17,11 +17,14 @@ import lombok.extern.log4j.Log4j2;
  * </ul>
  */
 @Log4j2
-@TelemetryOptions(enabled = false, serviceName = "guicedee-website-backend", serviceVersion = "2.4.1", exportLogs = false)
+@TelemetryOptions(
+        enabled = false,
+        serviceName = "guicedee-website-backend",
+        serviceVersion = "2.4.1",
+        exportLogs = false)
 public final class Boot {
 
-    private Boot() {
-    }
+    private Boot() {}
 
     public static void main(String[] args) {
         GuiceApplication.run(() -> IGuiceContext.registerModule("com.guicedee.websitebackend"));
@@ -29,4 +32,3 @@ public final class Boot {
         log.info("🚀 Website Backend aggregator service ready.");
     }
 }
-

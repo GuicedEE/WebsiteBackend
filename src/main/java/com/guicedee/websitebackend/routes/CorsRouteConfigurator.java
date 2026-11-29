@@ -18,8 +18,7 @@ public class CorsRouteConfigurator implements VertxRouterConfigurator<CorsRouteC
             "https://activity-master.com",
             "https://entityassist.com",
             "http://localhost:4200",
-            "http://localhost:8765"
-    );
+            "http://localhost:8765");
 
     @Override
     public Router builder(Router router) {
@@ -63,4 +62,3 @@ public class CorsRouteConfigurator implements VertxRouterConfigurator<CorsRouteC
         return 100; // Run early, before REST routes
     }
 }
-

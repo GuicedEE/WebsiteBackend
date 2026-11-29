@@ -8,19 +8,25 @@ import java.util.jar.JarFile;
 /** Prepare a modular Native Image argument file using the application's complete dependency path. */
 class NativeBuild {
     public static void main(String[] args) throws Exception {
-        if (args.length != 3) throw new IllegalArgumentException(
-                "Usage: java NativeBuild.java <application.jar> <dependency-directory> <module/main-class>");
+        if (args.length != 3)
+            throw new IllegalArgumentException(
+                    "Usage: java NativeBuild.java <application.jar> <dependency-directory> <module/main-class>");
         Path application = Path.of(args[0]).toAbsolutePath();
-        if (!Files.isRegularFile(application)) throw new IllegalArgumentException("Build the application JAR first: " + application);
+        if (!Files.isRegularFile(application))
+            throw new IllegalArgumentException("Build the application JAR first: " + application);
         var jars = new ArrayList<Path>();
         jars.add(application);
         try (var files = Files.list(Path.of(args[1]))) {
-            jars.addAll(files.filter(p -> p.toString().endsWith(".jar")).sorted().map(Path::toAbsolutePath).toList());
+            jars.addAll(files.filter(p -> p.toString().endsWith(".jar"))
+                    .sorted()
+                    .map(Path::toAbsolutePath)
+                    .toList());
         }
         var access = new TreeSet<String>();
         for (Path path : jars) {
             var descriptor = ModuleFinder.of(path).findAll().iterator().next().descriptor();
-            if (descriptor.isAutomatic()) throw new IllegalArgumentException("An explicit JPMS descriptor is required: " + path);
+            if (descriptor.isAutomatic())
+                throw new IllegalArgumentException("An explicit JPMS descriptor is required: " + path);
             try (var jar = new JarFile(path.toFile())) {
                 var entries = jar.entries();
                 while (entries.hasMoreElements()) {
@@ -41,7 +47,11 @@ class NativeBuild {
                 }
             }
         }
-        var options = new ArrayList<>(List.of("--no-fallback", "-march=x86-64", "-H:+UnlockExperimentalVMOptions", "-H:+SharedArenaSupport",
+        var options = new ArrayList<>(List.of(
+                "--no-fallback",
+                "-march=x86-64",
+                "-H:+UnlockExperimentalVMOptions",
+                "-H:+SharedArenaSupport",
                 "--features=com.guicedee.nativeimage.GuiceNativeFeature",
                 "--initialize-at-run-time=io.netty"));
         options.addAll(access);
@@ -52,9 +62,11 @@ class NativeBuild {
         options.add("-o");
         options.add("target/native/application");
         Files.createDirectories(Path.of("target/native"));
-        Files.write(Path.of("target/native-image.args"), options.stream()
-                .map(value -> "\"" + value.replace("\\", "\\\\").replace("\"", "\\\"") + "\"").toList());
+        Files.write(
+                Path.of("target/native-image.args"),
+                options.stream()
+                        .map(value -> "\"" + value.replace("\\", "\\\\").replace("\"", "\\\"") + "\"")
+                        .toList());
         System.out.println("Prepared target/native-image.args. Run: native-image @target/native-image.args");
     }
 }
-

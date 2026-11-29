@@ -20,4 +20,3 @@ public class AggregatedStatusDTO {
     private int downServices;
     private List<ServiceStatusDTO> services;
 }
-

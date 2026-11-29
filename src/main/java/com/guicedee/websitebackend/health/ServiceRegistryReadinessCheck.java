@@ -16,7 +16,9 @@ public class ServiceRegistryReadinessCheck implements HealthCheck {
     @Override
     public HealthCheckResponse call() {
         var entries = ServiceRegistry.all();
-        long up = entries.values().stream().filter(e -> e.status() == ServiceStatus.UP).count();
+        long up = entries.values().stream()
+                .filter(e -> e.status() == ServiceStatus.UP)
+                .count();
         long total = entries.size();
 
         var builder = HealthCheckResponse.named("service-registry")
@@ -29,4 +31,3 @@ public class ServiceRegistryReadinessCheck implements HealthCheck {
         return builder.down().build();
     }
 }
-

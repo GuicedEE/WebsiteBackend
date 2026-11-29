@@ -27,11 +27,9 @@ public class ServicesResource {
     @GET
     @Operation(summary = "List all registered services")
     public Uni<List<ServiceStatusDTO>> listServices() {
-        return Uni.createFrom().item(() ->
-                ServiceRegistry.all().values().stream()
-                        .map(this::toDto)
-                        .toList()
-        );
+        return Uni.createFrom()
+                .item(() ->
+                        ServiceRegistry.all().values().stream().map(this::toDto).toList());
     }
 
     @GET
@@ -55,4 +53,3 @@ public class ServicesResource {
                 .setLastChecked(entry.lastChecked());
     }
 }
-
