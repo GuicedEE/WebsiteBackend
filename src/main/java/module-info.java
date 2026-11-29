@@ -3,7 +3,7 @@ import com.guicedee.websitebackend.guice.WebsiteBackendModule;
 import com.guicedee.websitebackend.routes.CorsRouteConfigurator;
 
 module com.guicedee.websitebackend {
-    // GuicedEE core
+    // Guiced core
     requires com.guicedee.client;
     requires com.guicedee.guicedinjection;
     requires com.guicedee.telemetry;

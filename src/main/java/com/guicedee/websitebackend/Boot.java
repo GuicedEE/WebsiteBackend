@@ -10,7 +10,7 @@ import lombok.extern.log4j.Log4j2;
  * <p>
  * Starts the Vert.x HTTP server with:
  * <ul>
- *   <li>Service registry for all GuicedEE ecosystem websites</li>
+ *   <li>Service registry for all Guiced ecosystem websites</li>
  *   <li>REST API for aggregated health/status</li>
  *   <li>OpenAPI spec + Swagger UI</li>
  *   <li>JWT-secured internal endpoints</li>

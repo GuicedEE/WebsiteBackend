@@ -9,8 +9,8 @@
     <version>2.7.0-SNAPSHOT</version>
     <packaging>jar</packaging>
 
-    <name>GuicedEE Website Backend</name>
-    <description>Backend aggregator service — service registry, health status, OpenAPI, and GraphQL gateway for all GuicedEE websites.</description>
+    <name>Guiced Website Backend</name>
+    <description>Backend aggregator service — service registry, health status, OpenAPI, and GraphQL gateway for all Guiced websites.</description>
 
     <properties>
         <project.scm.nameUrl>/GuicedEE/WebsiteBackend</project.scm.nameUrl>
@@ -51,7 +51,7 @@
             <artifactId>telemetry</artifactId>
         </dependency>
 
-        <!-- GuicedEE Core -->
+        <!-- Guiced Core -->
         <dependency>
             <groupId>guiced.net</groupId>
             <artifactId>client</artifactId>

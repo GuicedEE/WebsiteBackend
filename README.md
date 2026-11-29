@@ -1,6 +1,6 @@
-# GuicedEE Website Backend
+# Guiced Website Backend
 
-Backend aggregator service for the GuicedEE ecosystem websites — provides a unified service registry, health status aggregation, OpenAPI documentation, and JWT-secured internal APIs.
+Backend aggregator service for the Guiced ecosystem websites — provides a unified service registry, health status aggregation, OpenAPI documentation, and JWT-secured internal APIs.
 
 ## Architecture
 
@@ -55,7 +55,7 @@ to the registry's exponential backoff.
 
 The interval applies while a backend instance is running. A restart or scale-from-zero
 starts a new instance and performs an initial check. Frontend refresh timers are
-independent: Activity Master refreshes every 12 hours and GuicedEE every 24 hours,
+independent: Activity Master refreshes every 12 hours and Guiced every 24 hours,
 in addition to their initial status request when the page loads.
 
 Deployed on 2026-09-12 in `Pay-As-You-Go / DevSites`: backend image
@@ -88,7 +88,7 @@ check timestamps. Only the new backend revision receives traffic and remains act
 # Copy environment template
 cp .env.example .env
 
-# Build with a JDK 25 Maven setup that can resolve GuicedEE snapshots
+# Build with a JDK 25 Maven setup that can resolve Guiced snapshots
 mvn package dependency:copy-dependencies
 
 # Run
@@ -100,13 +100,13 @@ java --module-path "target/website-backend-2.7.0-SNAPSHOT.jar:target/dependency"
 
 For `2.7.0-SNAPSHOT`, run `bash build-backend.sh` from DevelopmentSuite on a Linux JDK 25 host with access to the snapshot repository. This builds the backend and validates the runtime image used by `GuicedEE/website-backend-jlink/Dockerfile`. Set `MAVEN_LOCAL_REPOSITORY` if the server uses a custom Maven cache. The existing native build lock is specific to the 2.6.0 release inputs.
 
-### GuicedEE 2.4.1 deployment - 16 October 2026
+### Guiced 2.4.1 deployment - 16 October 2026
 
 - Revision: `website-backend--v241-20261016`, active with 100% of traffic.
 - Immutable image: `docker.io/gedmarc/guicedee-website-backend@sha256:5b71c8f532dafafd6a8e0f56427d7843a45d323da12d3180f6399a697dc15397` (tag `2.4.1-20261016`).
 - The Container App was explicitly stopped before this deployment; it is now running.
   The previous revision `website-backend--0000004` is deactivated.
-- The Linux Java 25 image contains GuicedEE 2.4.1 and Jackson 3.2.3, with no Jackson 2
+- The Linux Java 25 image contains Guiced 2.4.1 and Jackson 3.2.3, with no Jackson 2
   core/databind. Cloud JSON startup, readiness/liveness, APIs, Swagger/OpenAPI,
   frontend CORS and denial of anonymous internal-config requests were verified.
 - Boot awaits startup through `GuiceApplication.run` and relies on its console setup.
