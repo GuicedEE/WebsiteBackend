@@ -17,7 +17,7 @@
 
         <ignore.moditect>true</ignore.moditect>
         <flatten.pom>false</flatten.pom>
-        <guicedee.version>2.7.0-SNAPSHOT</guicedee.version>
+        <guiced.version>2.7.0-SNAPSHOT</guiced.version>
 
         <maven.compiler.release>25</maven.compiler.release>
         <lombok.version>1.18.48</lombok.version>
@@ -30,14 +30,14 @@
             <dependency>
                 <groupId>guiced.net</groupId>
                 <artifactId>bom</artifactId>
-                <version>${guicedee.version}</version>
+                <version>${guiced.version}</version>
                 <type>pom</type>
                 <scope>import</scope>
             </dependency>
             <dependency>
                 <groupId>guiced.net</groupId>
                 <artifactId>tests-bom</artifactId>
-                <version>${guicedee.version}</version>
+                <version>${guiced.version}</version>
                 <type>pom</type>
                 <scope>import</scope>
             </dependency>
@@ -45,7 +45,7 @@
     </dependencyManagement>
 
     <dependencies>
-        <dependency><groupId>guiced.net</groupId><artifactId>native-image</artifactId><version>${guicedee.version}</version></dependency>
+        <dependency><groupId>guiced.net</groupId><artifactId>native-image</artifactId><version>${guiced.version}</version></dependency>
         <dependency>
             <groupId>guiced.net</groupId>
             <artifactId>telemetry</artifactId>

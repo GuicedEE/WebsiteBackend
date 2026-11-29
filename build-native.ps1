@@ -2,7 +2,7 @@ param([switch]$PrepareOnly, [string]$Image = 'website-backend-native:local')
 $ErrorActionPreference = 'Stop'
 Set-Location $PSScriptRoot
 [xml] $pom = Get-Content -LiteralPath (Join-Path $PSScriptRoot 'pom.xml') -Raw
-if ([string] $pom.project.properties.'guicedee.version' -ne '2.6.0') {
+if ([string] $pom.project.properties.'guiced.version' -ne '2.6.0') {
     throw 'The native lock is for Guiced 2.6.0. Build the current backend with DevelopmentSuite/build-backend.sh.'
 }
 function Run([string]$program, [string[]]$arguments) {
