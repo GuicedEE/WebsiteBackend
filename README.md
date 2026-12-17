@@ -92,13 +92,13 @@ cp .env.example .env
 mvn package dependency:copy-dependencies
 
 # Run
-java --module-path "target/website-backend-2.7.0-SNAPSHOT.jar:target/dependency" -m \
+java --module-path "target/website-backend-2.7.0.jar:target/dependency" -m \
     com.guicedee.websitebackend/com.guicedee.websitebackend.Boot
 ```
 
 ## Deployment (Azure Container Apps)
 
-For `2.7.0-SNAPSHOT`, run `bash build-backend.sh` from DevelopmentSuite on a Linux JDK 25 host with access to the snapshot repository. This builds the backend and validates the runtime image used by `GuicedEE/website-backend-jlink/Dockerfile`. Set `MAVEN_LOCAL_REPOSITORY` if the server uses a custom Maven cache. The existing native build lock is specific to the 2.6.0 release inputs.
+For `2.7.0`, run `bash build-backend.sh` from DevelopmentSuite on a Linux JDK 25 host with access to Maven Central. This builds the backend and validates the runtime image used by `GuicedEE/website-backend-jlink/Dockerfile`. Set `MAVEN_LOCAL_REPOSITORY` if the server uses a custom Maven cache. The existing native build lock is specific to the 2.6.0 release inputs.
 
 ### Guiced 2.4.1 deployment - 16 October 2026
 
