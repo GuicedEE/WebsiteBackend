@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: Apache-2.0
 @ServiceRegistryOptions(
         healthCheckInterval = 12 * 60 * 60, // seconds; let idle websites scale down between checks
         healthPath = "/health/ready",

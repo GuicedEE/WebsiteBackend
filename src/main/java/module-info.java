@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: Apache-2.0
 import com.guicedee.websitebackend.Boot;
 import com.guicedee.websitebackend.guice.WebsiteBackendModule;
 import com.guicedee.websitebackend.routes.CorsRouteConfigurator;

@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: Apache-2.0
 @JwtAuthOptions(
         keystorePath = "${JWT_KEYSTORE_PATH}",
         keystoreType = "pkcs12",

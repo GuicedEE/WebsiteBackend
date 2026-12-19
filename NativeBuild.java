@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: Apache-2.0
 import java.io.File;
 import java.lang.module.ModuleFinder;
 import java.nio.charset.StandardCharsets;

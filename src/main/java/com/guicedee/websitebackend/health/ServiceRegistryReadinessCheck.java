@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: Apache-2.0
 package com.guicedee.websitebackend.health;
 
 import com.guicedee.service.registry.ServiceRegistry;

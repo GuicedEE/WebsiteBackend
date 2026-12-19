@@ -12,6 +12,14 @@
     <name>Guiced Website Backend</name>
     <description>Backend aggregator service — service registry, health status, OpenAPI, and GraphQL gateway for all Guiced websites.</description>
 
+    <licenses>
+        <license>
+            <name>Apache License, Version 2.0</name>
+            <url>https://www.apache.org/licenses/LICENSE-2.0</url>
+            <distribution>repo</distribution>
+        </license>
+    </licenses>
+
     <properties>
         <project.scm.nameUrl>/GuicedEE/WebsiteBackend</project.scm.nameUrl>
 

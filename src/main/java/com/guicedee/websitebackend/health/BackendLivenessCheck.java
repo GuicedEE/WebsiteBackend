@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: Apache-2.0
 package com.guicedee.websitebackend.health;
 
 import org.eclipse.microprofile.health.HealthCheck;
