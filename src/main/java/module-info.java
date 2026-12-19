@@ -12,6 +12,7 @@ module com.guicedee.websitebackend {
     requires com.guicedee.vertx.web;
     requires com.guicedee.rest;
     requires com.guicedee.rest.client;
+    requires jakarta.annotation;
 
     // Service registry
     requires com.guicedee.service.registry;
